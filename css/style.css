@@ -242,3 +242,22 @@ textarea.note{padding:11px 12px;border-radius:12px;background:var(--ink2);border
 .pf-av{width:46px;height:46px;border-radius:50%;background:var(--idea);color:var(--ink);display:grid;place-items:center;font-weight:800;font-size:20px;flex:none}
 body.pf-open #feed{overflow:hidden}
 #upd{position:fixed;left:12px;right:12px;bottom:84px;z-index:220;max-width:520px;margin:0 auto;padding:13px 16px;border-radius:14px;background:var(--paper);color:var(--ink);font-weight:700;border:0}
+/* concluir / retomar / países */
+.rail{gap:8px!important}
+.rail button .ic{width:40px;height:40px}
+.rail button.on[data-act=done] .ic{background:var(--case);border-color:var(--case)}
+.donebar{position:sticky;bottom:0;padding:12px 0 calc(14px + env(safe-area-inset-bottom));background:linear-gradient(to bottom,rgba(12,13,17,0),var(--ink) 28%);margin-top:10px}
+.donerow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-radius:14px;background:rgba(63,214,160,.14);border:1px solid var(--case);color:var(--paper)}
+.row.isdone{opacity:.55}
+.row .ck{margin-left:auto;font-weight:800;color:var(--case);padding-left:8px}
+.row .ck.on{color:var(--idea)}
+.reg{margin:16px 0 8px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.cty-h{display:flex;align-items:center;gap:14px}
+.cty-h .fl{font-size:44px}
+#resume{position:fixed;z-index:120;bottom:calc(env(safe-area-inset-bottom) + 76px);left:10px;right:10px;max-width:540px;margin:0 auto;display:flex;align-items:center;gap:6px;padding:8px 8px 8px 12px;border-radius:16px;background:rgba(21,23,29,.97);border:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.4);animation:rsin .35s ease;transition:opacity .45s,transform .45s}
+#resume.out{opacity:0;transform:translateY(10px)}
+@keyframes rsin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+#resume .rs-main{flex:1;min-width:0;text-align:left;font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#resume .rs-main b{color:var(--paper)}
+#resume .rs-ok{padding:8px 12px;border-radius:12px;background:var(--case);color:var(--ink);font-weight:800;font-size:13px}
+#resume .rs-x{width:30px;height:30px;color:var(--mute)}

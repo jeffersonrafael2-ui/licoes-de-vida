@@ -40,3 +40,12 @@ para inglês e espanhol, escolher vídeos específicos, republicar e avisar o do
 - Hospedado em HTTPS (ex.: GitHub Pages), o link é sempre o mesmo. Ao publicar a atualização semanal, o service worker (rede primeiro) baixa a versão nova e o app mostra o aviso "Nova versão disponível".
 - Antes de publicar: suba a versão do cache em `sw.js` (`licoes-de-vida-vN`), atualize `APP_VERSION` e adicione a entrada em `UPDATES`.
 - Perfil (nome e telefone) fica só no aparelho de cada pessoa (localStorage); não há servidor nem login. O backup é um arquivo que a pessoa baixa/restaura no Perfil.
+
+## Regras permanentes (v2026.12.20)
+
+1. **A base nunca sai.** Todo conteúdo existente permanece. Só ACRESCENTE itens ao FIM das listas (data-weekly.js). Nunca renumere nem apague ids: o progresso dos usuários (`done`, `started`, salvos) usa esses ids.
+2. **Sempre traga novidades com lastro.** Use WebSearch, no mínimo 2 fontes por fato; cite-as no campo `src`. Marque números divergentes como aproximados. Não invente nada; se não confirmar, não inclua.
+3. **Prioridade: países e povos.** Cada semana acrescente itens de países novos ou já existentes (história, guerra e estratégia, invenções, empresas, fracassos). Registre novos países em `COUNTRIES` (app.js), `REGION` (já cobre vários códigos) e no dicionário de js/i18n-ui3.js.
+4. Cada item em PT + i18n.en + i18n.es. Traduza também itens antigos pendentes.
+5. Adicione uma entrada no INÍCIO de `UPDATES` (data-updates.js), aumente `APP_VERSION`, aumente o nome do cache em sw.js, valide com `node --check` e Playwright, rode `python3 build.py`, faça commit e push na main.
+6. Relate no formato: Resposta objetiva / Raciocínio resumido / Grau de confiança / Possíveis incertezas.
