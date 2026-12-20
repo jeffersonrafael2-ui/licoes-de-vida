@@ -57,7 +57,12 @@ function defaults(){return {xp:0,seen:{},likes:{},saves:{},ans:{},notes:{},revie
 var S=(function(){var d=defaults(),r=readStore();if(r){for(var k in r){d[k]=r[k];}}if(!d.lab)d.lab=defaults().lab;if(!d.audio)d.audio=defaults().audio;if(!d.audio.vo)d.audio.vo={pt:d.audio.voice||'',en:'',es:''};if(!d.plans)d.plans={};if(!d.lang)d.lang='pt';['premortem','decisions','inversions','wheel','risk'].forEach(function(k){if(!d.lab[k])d.lab[k]=[];});return d;})();
 var saveT=null;
 S.done=S.done||{};S.started=S.started||{};S.nudge=S.nudge||{};window.__S=S;window.__toast=function(m){toast(m);};window.__refreshMe=function(){try{viewMe();}catch(e){}};
-function persist(){memStore=JSON.parse(JSON.stringify(S));clearTimeout(saveT);saveT=setTimeout(function(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}},150);}
+function writeNow(){saveT=null;try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function persist(){memStore=JSON.parse(JSON.stringify(S));clearTimeout(saveT);saveT=setTimeout(writeNow,150);}
+/* ao sair do app (iPhone suspende a página), grava na hora o que ainda estava esperando */
+function flush(){if(saveT){clearTimeout(saveT);writeNow();}}
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')flush();});
+window.addEventListener('pagehide',flush);
 function day(){var k=dkey();if(!S.days[k])S.days[k]={n:0,xp:0,ids:{}};return S.days[k];}
 
 /* ================= conteúdo ================= */
@@ -980,7 +985,7 @@ document.addEventListener('click',function(e){
     case 'about':openSheet('Pesquisa e limites',aboutHTML());break;
     case 'reset':openSheet('Apagar dados','<p>Isso remove progresso, salvos, anotações e registros do Laboratório deste aparelho. Não dá para desfazer.</p><button class="btn full" style="margin-top:14px;background:var(--fail);color:var(--ink);text-align:center;font-weight:700" data-act="reset-do">Apagar tudo</button><button class="btn full" style="margin-top:10px;text-align:center" data-act="close">Cancelar</button>');break;
     case 'reset-do':
-      S=defaults();memStore=null;try{localStorage.removeItem(KEY);}catch(x){}
+      S=defaults();window.__S=S;clearTimeout(saveT);saveT=null;memStore=null;try{localStorage.removeItem(KEY);}catch(x){}
       closeSheet();hud();restartFeed();show('me');toast('Dados apagados');break;
     case 'pm-save':{
       var items=PM_P.map(function(_,i){return val('pm-'+i);});
